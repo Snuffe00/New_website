@@ -1,8 +1,14 @@
 ---
 name: Hugo Westin
 handle: huwe
+photo: ./photo.jpg # put your picture next to this file
+photoAlt: Portrait of Hugo Westin
 role: Student
-tagline: Studying computer science @ Chalmers and a Business Developer @ Chalmers Ai Society
+tagline: |-
+  Studying Computer Science @ Chalmers 
+  Business Development Associate @ Chalmers AI Society | CAIS
+homeNote: |-
+  Welcome to website, here I plan to show my work both schoolwork but also things i do on my own, like this website. 
 location: Gothenburg, Sweden
 email: hugo1business@gmail.com
 socials:
@@ -29,8 +35,10 @@ experience:
     description: I work at a local shop in Träslövsläge, where I grew up. Most of my time is spent at the checkout, but I also help customers with returns and with finding what they're looking for.
 ---
 
-My name is Hugo Westin, and I'm a 22-year-old computer science student at Chalmers in Gothenburg. Outside of school and my work in the student association CAIS, I have a big interest in computers and technology.
+My name is Hugo Westin, and I'm a 22-year-old computer science student at Chalmers in Gothenburg. I'm from a small village that is called Träslövsläge just outside of Varberg, where I've lived most of my life. 
 
-Another big interest of mine is football. I watch a couple of games a week, and my favourite team is FC Barcelona, so when they're playing, you know what I'm doing.
+I chose to study CS because I've always had a big interest in tech, and I wanted to learn how to write code and understand how computers work. When I started, I wanted to be some kind of programmer or developer. Right now, I don't know exactly what I'll be doing after I graduate, and I'm enjoying exploring different paths.
 
-I also play myself, as a winger for GSIF (Göteborgs Studenter IF). When I don't have team practice, I like to lift weights at the gym or go out for a hike in Ängårdsbergen.
+Outside of my studies, I'm a business development associate at Chalmers AI Society (CAIS). I get to reach out to companies about co-hosting events and help plan them. I also get to take part in the events and meet lots of different people, which is always fun, and I get new perspectives on tech and, of course, AI.
+
+When I'm not studying or working on CAIS stuff, I love playing football or watching it on TV. I play for GSIF here in Gothenburg where I play as a winger, which is a good way to burn off energy after all the coding and math sessions. My favourite team is FC Barcelona, so whenever they play and I can watch I will be doing that.
