@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { getProfile, getProjects } from '../data/content';
@@ -9,14 +10,29 @@ const featured = (await getProjects()).filter((p) => p.data.featured).slice(0, 3
 
 <Layout>
 	<section class="hero">
-		<p class="eyebrow">whoami</p>
-		<h1>{profile.data.name}</h1>
-		<p class="role">{profile.data.role}{profile.data.location && <span> · {profile.data.location}</span>}</p>
-		<p class="tagline">{profile.data.tagline}</p>
-		<div class="actions">
-			<a class="button" href="/projects">View projects</a>
-			<a class="button ghost" href="/contact">Get in touch</a>
+		<div class="intro">
+			<p class="eyebrow">whoami</p>
+			<h1>{profile.data.name}</h1>
+			<p class="role">{profile.data.role}{profile.data.location && <span> · {profile.data.location}</span>}</p>
+			<p class="tagline">{profile.data.tagline}</p>
+			<div class="actions">
+				<a class="button" href="/projects">View projects</a>
+				<a class="button ghost" href="/contact">Get in touch</a>
+			</div>
+			{profile.data.homeNote && <p class="home-note">{profile.data.homeNote}</p>}
 		</div>
+		{
+			profile.data.photo && (
+				<Image
+					class="photo"
+					src={profile.data.photo}
+					alt={profile.data.photoAlt ?? `Photo of ${profile.data.name}`}
+					widths={[240, 480, 720]}
+					sizes="(min-width: 48rem) 20rem, 60vw"
+					loading="eager"
+				/>
+			)
+		}
 	</section>
 
 	{
@@ -38,8 +54,35 @@ const featured = (await getProjects()).filter((p) => p.data.featured).slice(0, 3
 </Layout>
 
 <style>
+	/* Phones: photo stacked above the text. Wider screens: text left, photo right. */
 	.hero {
+		display: grid;
+		gap: var(--space-5);
+		align-items: center;
 		padding-block: var(--space-5) var(--space-6);
+	}
+
+	.photo {
+		order: -1;
+		width: min(60vw, 14rem);
+		height: auto;
+		aspect-ratio: 1;
+		object-fit: cover;
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+		box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px var(--accent);
+	}
+
+	@media (min-width: 48rem) {
+		.hero {
+			grid-template-columns: 1fr auto;
+		}
+
+		.photo {
+			order: 0;
+			width: 20rem;
+			align-self: start;
+		}
 	}
 
 	h1 {
@@ -63,6 +106,7 @@ const featured = (await getProjects()).filter((p) => p.data.featured).slice(0, 3
 		margin: var(--space-4) 0 0;
 		font-size: 1.2rem;
 		color: var(--text-muted);
+		white-space: pre-line;
 	}
 
 	.actions {
@@ -94,5 +138,13 @@ const featured = (await getProjects()).filter((p) => p.data.featured).slice(0, 3
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
 		gap: var(--space-3);
+	}
+
+	.home-note{
+		max-width: 38rem;
+		margin: var(--space-5) 0 0;
+		color: var(--accent);
+		white-space: pre-line;
+		font-family: var(--font-mono);
 	}
 </style>

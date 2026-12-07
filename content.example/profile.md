@@ -1,6 +1,8 @@
 ---
 name: Your Name
 handle: you
+# photo: ./photo.jpg # optional: put a picture next to this file and uncomment
+# photoAlt: Portrait of Your Name
 role: Developer
 tagline: I build things for the web. This is placeholder text — replace it in content/profile.md.
 location: Somewhere, Earth

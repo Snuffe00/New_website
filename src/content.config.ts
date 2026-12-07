@@ -21,26 +21,32 @@ const optional = <T extends z.ZodType>(schema: T) =>
 
 const profile = defineCollection({
 	loader: glob({ pattern: 'profile.md', base: contentDir }),
-	schema: z.object({
-		name: z.string(),
-		handle: z.string(),
-		role: z.string(),
-		tagline: z.string(),
-		location: z.string().optional(),
-		email: z.email(),
-		socials: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
-		skills: z.array(z.string()).default([]),
-		experience: z
-			.array(
-				z.object({
-					period: z.string(),
-					title: z.string(),
-					place: z.string(),
-					description: optional(z.string()),
-				}),
-			)
-			.default([]),
-	}),
+	// `image` is a helper Astro passes in: it turns a relative path like
+	// `./photo.jpg` into an optimizable image (like an import from src/assets).
+	schema: ({ image }) =>
+		z.object({
+			name: z.string(),
+			handle: z.string(),
+			photo: optional(image()),
+			photoAlt: optional(z.string()),
+			role: z.string(),
+			tagline: z.string(),
+			homeNote: optional(z.string()),
+			location: z.string().optional(),
+			email: z.email(),
+			socials: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
+			skills: z.array(z.string()).default([]),
+			experience: z
+				.array(
+					z.object({
+						period: z.string(),
+						title: z.string(),
+						place: z.string(),
+						description: optional(z.string()),
+					}),
+				)
+				.default([]),
+		}),
 });
 
 const projects = defineCollection({
